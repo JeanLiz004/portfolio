@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Developer Portfolio — Node.js + Handlebars + MySQL
 
 A responsive portfolio starter built with Express, Handlebars (`.hbs`), and MySQL. Project cards are loaded from the database.
@@ -56,3 +57,7 @@ For production, use HTTPS, a long unique `SESSION_SECRET`, a strong admin passwo
 ## Developer technology profile
 
 The portfolio itself is built with Node.js, Express, Handlebars, and MySQL. The public profile separately highlights the developer's broader technologies: JavaScript, TypeScript, React, Vite, Next.js, Node.js, Express, NestJS, Python, C#/.NET, PHP, MySQL, PostgreSQL, SQL Server, Git, GitHub, Docker, AWS, React Native, Kotlin, and Swift. Edit `views/home.hbs` to tailor this list to each role or project.
+=======
+# portfolio
+Website where you can see my projects.
+>>>>>>> ab2dea1f8c2882c89c02565bb2578aa8609caba2
