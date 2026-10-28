@@ -1,0 +1,20 @@
+<main class="section-wrap admin-form-page">
+<a class="back-link" href="/admin">← Back to dashboard</a>
+<h1>{{#if project}}Edit project{{else}}Add a project{{/if}}</h1>
+<p class="admin-muted">This information will appear on your public portfolio.</p>
+{{#if error}}<p class="form-error">{{error}}</p>{{/if}}
+<form class="project-form" method="post" enctype="multipart/form-data" action="{{#if project}}/admin/projects/{{project.id}}{{else}}/admin/projects{{/if}}">
+<label>Project title<input name="title" value="{{project.title}}" maxlength="120" required></label>
+<label>Description<textarea name="description" rows="4" required>{{project.description}}</textarea></label>
+<label>Technologies <small>Comma-separated, e.g. Node.js, Express, MySQL</small><input name="tech_stack" value="{{project.tech_stack}}" required></label>
+<label>Live demo URL<input type="url" name="project_url" value="{{project.project_url}}" placeholder="https://..."></label>
+<label>GitHub URL<input type="url" name="github_url" value="{{project.github_url}}" placeholder="https://github.com/..."></label>
+<label>Project screenshot <small>JPG, PNG, WEBP, or GIF · max 3 MB</small><input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+{{#if project.image_path}}<p class="admin-muted">Current image: <a href="{{project.image_path}}" target="_blank" rel="noopener">view</a></p>{{/if}}
+<label class="check-label"><input type="checkbox" name="featured" value="1" {{#if project.featured}}checked{{/if}}> Feature this project</label>
+<button class="button button-primary" type="submit">{{#if project}}Save changes{{else}}Create project{{/if}} ↗</button>
+</form>
+</main>
+<style>
+.admin-form-page{max-width:760px;padding-top:55px;padding-bottom:90px}.admin-form-page h1{font:600 40px "Space Grotesk";margin:25px 0 0}.project-form{margin-top:28px;display:grid;gap:18px}.project-form label{display:grid;gap:8px;color:#d4d8e1;font-size:13px;margin:0}.project-form small{color:#8e97a8;font-size:11px}.project-form input:not([type=checkbox]),.project-form textarea{width:100%;padding:12px 13px;background:#12151d;border:1px solid #303746;border-radius:8px;color:#f3f5fa;font:14px "DM Sans"}.project-form textarea{resize:vertical}.project-form input[type=file]{font-size:12px}.check-label{display:flex!important;align-items:center;gap:10px!important}.check-label input{accent-color:#b7f36b}.project-form button{justify-self:start;border:0;cursor:pointer}.form-error{color:#ff9d9d;background:#321b20;padding:12px;border-radius:8px;font-size:13px}
+</style>

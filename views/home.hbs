@@ -1,0 +1,103 @@
+<main id="top">
+  <section class="hero section-wrap">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="status-dot"></span> OPEN TO OPPORTUNITIES</p>
+      <h1>Building useful<br><span>digital experiences.</span></h1>
+      <p class="hero-description">I'm a full-stack software developer who builds practical web applications, APIs, and database-driven solutions. I work across frontend, backend, data, and deployment.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#projects">Explore my work <span>↓</span></a>
+        <a class="button button-secondary" href="#contact">Get in touch <span>↗</span></a>
+      </div>
+      <div class="hero-meta"><span>Based in Dominican Republic</span><span>·</span><span>Full-stack development</span></div>
+    </div>
+    <div class="hero-art" aria-label="Decorative code illustration">
+      <div class="orb orb-one"></div><div class="orb orb-two"></div>
+      <div class="code-card">
+        <div class="code-top"><i></i><i></i><i></i><span>developer.js</span></div>
+        <pre><code><b>const</b> developer = {
+  focus: <em>"building"</em>,
+  stack: [
+  <em>"JavaScript/TypeScript"</em>,
+   <em>"C#/.NET"</em>,
+   <em>"Python"</em>,
+    <em>"PHP"</em>,
+    <em>"Node.js"</em>,
+    <em>"Handlebars"</em>,
+     <em>"React, Vite, Next.js"</em>,
+    <em>"MySQL, SQL Server, PostgreSQL, MongoDB"</em>
+  ],
+  mindset: <em>"keep improving"</em>
+};
+
+developer.<strong>create()</strong>;</code></pre>
+      </div>
+      <div class="floating-tag tag-top">⌘ Backend</div>
+      <div class="floating-tag tag-bottom">✦ Full-stack</div>
+    </div>
+  </section>
+
+  <section class="tech-strip">
+    <span>TOOLS I BUILD WITH</span>
+    <div><b>JavaScript/TypeScript</b><b>C#/.NET</b><b>Node.js</b><b>Express</b><b>Handlebars</b><b>MySQL, SQL Server, PostgreSQL, MongoDB</b><b>Python</b><b>PHP</b><b>Git</b><b>Visual Studio and Visual Studio Code</b></div>
+  </section>
+
+  <section class="projects-section section-wrap" id="projects">
+    <div class="section-heading">
+      <div><p class="eyebrow">SELECTED WORK</p><h2>Projects that solve<br><span>real problems.</span></h2></div>
+      <p class="section-note">A selection of applications, experiments, and things I've built. More coming soon.</p>
+    </div>
+    <div class="project-grid">
+      {{#each projects}}
+        <article class="project-card">
+          <div class="project-visual visual-{{@index}}">
+            {{#if image_path}}
+              <img class="project-image" src="{{image_path}}" alt="{{title}} screenshot">
+            {{else}}
+              <span class="visual-symbol">{{projectSymbol @index}}</span>
+            {{/if}}
+            <span class="project-number">{{formatNumber @index}}</span>
+            {{#if featured}}<span class="featured-label">FEATURED</span>{{/if}}
+          </div>
+          <div class="project-content">
+            <div class="project-title-row"><h3>{{title}}</h3><span class="arrow">↗</span></div>
+            <p>{{description}}</p>
+            <div class="tech-tags">
+              {{#each (split tech_stack)}}
+                <span>{{this}}</span>
+              {{/each}}
+            </div>
+            <div class="project-links">
+              {{#if project_url}}<a href="{{project_url}}" target="_blank" rel="noopener noreferrer">Live demo ↗</a>{{/if}}
+              {{#if github_url}}<a href="{{github_url}}" target="_blank" rel="noopener noreferrer">Source code ↗</a>{{/if}}
+            </div>
+          </div>
+        </article>
+      {{else}}
+        <div class="empty-state">
+          <span>✳</span><h3>Your next project goes here</h3>
+          <p>Add your projects to the MySQL <code>projects</code> table to show them here.</p>
+        </div>
+      {{/each}}
+    </div>
+  </section>
+
+  <section class="about-section" id="about">
+    <div class="section-wrap about-grid">
+      <div><p class="eyebrow">A LITTLE ABOUT ME</p><h2>Curious by nature.<br><span>Builder by choice.</span></h2></div>
+      <div class="about-copy">
+        <p>I’m an Computer System Engineer graduate focused on software engineering and full-stack development. I enjoy turning ideas into useful applications—from responsive interfaces and backend APIs to database design and deployment.</p>
+        <p>My development toolkit includes JavaScript and TypeScript, React, Node.js, Python, C#/.NET, PHP, and relational databases such as MySQL, PostgreSQL, and SQL Server. I also use Git, GitHub, Docker, and AWS, and have academic experience with mobile technologies including React Native, Kotlin, and Swift.</p>
+        <p>This portfolio itself is built with Node.js, Express, Handlebars, and MySQL; those are its implementation technologies, not the limits of my developer skill set.</p>
+        <div class="stats"><div><strong>{{projects.length}}</strong><span>Projects listed</span></div><div><strong>Full-stack</strong><span>Development focus</span></div><div><strong>∞</strong><span>Things to learn</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section section-wrap" id="contact">
+    <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
+    <h2>Let's build something<br><span>meaningful.</span></h2>
+    <p>I'm interested in software development opportunities and collaborating on useful products.</p>
+    <a class="button button-primary" href="mailto:eljeanliz900@gmail.com">Email me <span>↗</span></a>
+    <div class="contact-links"><a href="https://github.com/JeanLiz004" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/jean-liz-valdez-rojas-107403235/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+  </section>
+</main>

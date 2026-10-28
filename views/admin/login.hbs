@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Login</title><link rel="stylesheet" href="/css/style.css">
+<style>
+body{min-height:100vh;display:grid;place-items:center}.login-box{width:min(420px,calc(100% - 32px));padding:34px;background:#12151d;border:1px solid #252a36;border-radius:16px}
+.login-box h1{font:600 30px "Space Grotesk";margin:0 0 8px}.login-box p{color:#9ca4b5;font-size:13px;margin-bottom:24px}
+label{display:block;font-size:12px;color:#cbd0da;margin:14px 0 6px}input{width:100%;padding:12px;border:1px solid #303746;background:#0b0d12;color:#f3f5fa;border-radius:8px}
+button{margin-top:20px;width:100%;border:0;cursor:pointer}.error{color:#ff9d9d!important}
+</style></head><body><div class="login-box">
+<a class="brand" href="/">Jean Valdez<span>.</span></a><h1>Admin sign in</h1><p>Sign in to manage your portfolio projects.</p>
+{{#if error}}<p class="error">{{error}}</p>{{/if}}
+<form method="post" action="/admin/login">
+<label for="username">Username</label><input id="username" name="username" autocomplete="username" required>
+<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+<button class="button button-primary" type="submit">Sign in ↗</button>
+</form></div></body></html>
