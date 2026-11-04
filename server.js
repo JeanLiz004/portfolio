@@ -28,6 +28,21 @@ app.set("view engine", "hbs");
 app.set("views", "./views");
 app.use(express.static("public"));
 app.use(express.urlencoded({ extended: false }));
+
+const pool = mysql.createPool({
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT || 3306),
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  ...(process.env.DB_SSL === "true" ? {
+    ssl: process.env.DB_SSL_CA
+      ? { ca: fs.readFileSync(process.env.DB_SSL_CA, "utf8"), minVersion: "TLSv1.2" }
+      : { minVersion: "TLSv1.2" }
+  } : {}),
+  waitForConnections: true,
+  connectionLimit: 10
+});
 app.use(session({
   secret: process.env.SESSION_SECRET || "change-this-development-secret",
   resave: false,
@@ -40,14 +55,7 @@ app.use(session({
   }
 }));
 
-const pool = mysql.createPool({
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
-  waitForConnections: true,
-  connectionLimit: 10
-});
+
 
 const storage = multer.diskStorage({
   destination: (_, __, cb) => cb(null, uploadDir),
